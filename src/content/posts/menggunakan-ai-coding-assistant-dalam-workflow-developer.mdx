@@ -1,0 +1,47 @@
+---
+title: "Menggunakan AI Coding Assistant dalam Workflow Developer"
+description: "Panduan praktis memakai AI coding assistant tanpa kehilangan kontrol teknis."
+date: "2025-01-12"
+category: "AI Tools"
+tags: ["ai", "developer-tools", "workflow"]
+---
+
+# Menggunakan AI Coding Assistant dalam Workflow Developer
+
+AI coding assistant berguna saat dipakai sebagai partner berpikir, bukan pengganti tanggung jawab engineer.
+
+## Context
+
+Tim engineering sering butuh bergerak cepat: membaca kode lama, menulis boilerplate, membuat test, dan merapikan dokumentasi. AI membantu mengurangi kerja repetitif, tetapi tetap butuh review manusia.
+
+## Core Concept
+
+Pakai AI untuk mempercepat siklus kecil:
+
+1. jelaskan konteks,
+2. minta perubahan spesifik,
+3. review diff,
+4. jalankan test,
+5. commit perubahan kecil.
+
+## Practice
+
+Mulai dari task yang punya batas jelas. Contoh: buat test untuk bug tertentu, refactor fungsi kecil, atau tulis draft dokumentasi API.
+
+Hindari prompt terlalu luas seperti "rapikan codebase". Prompt seperti itu susah diverifikasi.
+
+## Example
+
+```txt
+Task: tambah validasi email pada form signup.
+Constraint: jangan ubah schema database.
+Verify: test invalid email gagal, valid email sukses.
+```
+
+## Production Notes
+
+AI bisa salah baca requirement, membuat abstraksi berlebih, atau menghapus detail penting. Karena itu, diff review dan test tetap wajib.
+
+## Conclusion
+
+AI coding assistant paling efektif saat task kecil, konteks jelas, dan hasilnya selalu diverifikasi.

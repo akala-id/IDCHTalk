@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteTitle = 'IDCH Tech Blog';
+const tagline = 'Belajar teknologi masa kini';
+const { title = siteTitle, description = tagline } = Astro.props;
+const pageTitle = title === siteTitle ? siteTitle : `${title} | ${siteTitle}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body class="bg-paper text-ink font-mono">
+    <div class="mx-auto max-w-3xl px-5 py-8 md:py-12">
+      <header class="mb-12 border-b border-line pb-6">
+        <a class="text-xl font-bold no-underline" href="/">IDCH Tech Blog</a>
+        <p class="mt-1 text-sm text-muted">Belajar teknologi masa kini</p>
+        <nav class="mt-6 flex flex-wrap gap-4 text-sm">
+          <a href="/">Home</a>
+          <a href="/categories/ai-tools/">AI Tools</a>
+          <a href="/categories/dev-ops/">Dev Ops</a>
+          <a href="/search/">Search</a>
+          <a href="/about/">About</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

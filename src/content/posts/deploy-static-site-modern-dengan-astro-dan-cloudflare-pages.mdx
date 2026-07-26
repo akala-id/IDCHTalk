@@ -1,0 +1,58 @@
+---
+title: "Deploy Static Site Modern dengan Astro dan Cloudflare Pages"
+description: "Langkah praktis deploy static site Astro ke Cloudflare Pages."
+date: "2025-01-08"
+category: "Dev Ops"
+tags: ["astro", "cloudflare-pages", "static-site"]
+---
+
+# Deploy Static Site Modern dengan Astro dan Cloudflare Pages
+
+Static site cocok untuk blog, dokumentasi, dan landing page yang butuh cepat, murah, dan mudah dirawat.
+
+## Context
+
+Astro menghasilkan HTML statis yang bisa disajikan dari CDN. Cloudflare Pages menyediakan pipeline build dan hosting global tanpa server aplikasi.
+
+## Core Concept
+
+Deployment static site punya tiga bagian utama:
+
+1. source code di Git,
+2. build command,
+3. output directory.
+
+Untuk Astro, default build command adalah `npm run build` dan output directory adalah `dist`.
+
+## Practice
+
+Hubungkan repository ke Cloudflare Pages, lalu gunakan konfigurasi berikut:
+
+```txt
+Build command: npm run build
+Output directory: dist
+```
+
+Pastikan environment build memakai versi Node yang kompatibel dengan dependency project.
+
+## Example
+
+`package.json` minimal:
+
+```json
+{
+  "scripts": {
+    "build": "astro build"
+  }
+}
+```
+
+Setelah push ke branch utama, Cloudflare Pages menjalankan build dan menerbitkan isi folder `dist`.
+
+## Production Notes
+
+Tambahkan sitemap, RSS, metadata SEO, dan pengecekan broken link jika situs mulai besar. Untuk search statis, Pagefind bisa dijalankan setelah build Astro.
+
+## Conclusion
+
+Astro dan Cloudflare Pages memberi jalur deploy sederhana: build HTML statis, unggah ke CDN, lalu layani dengan cepat.
