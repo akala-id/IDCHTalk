@@ -2,6 +2,7 @@
 
 ## 2026-07-26
 
+- Added article about Claude Code for developer workflow.
 - Added `AGENTS.md` rule requiring `CHANGELOG.md` updates after every completed work item.
 - Scaffold Astro static blog project.
 - Added Tailwind CSS, MDX, sitemap, RSS, and Pagefind dependencies.

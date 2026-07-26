@@ -1,0 +1,79 @@
+---
+title: "Claude Code untuk Workflow Developer"
+description: "Panduan ringkas memakai Claude Code sebagai coding agent di terminal dengan kontrol tetap di tangan developer."
+date: "2025-01-18"
+category: "AI Tools"
+tags: ["claude-code", "ai", "developer-tools", "terminal"]
+---
+
+# Claude Code untuk Workflow Developer
+
+Claude Code adalah coding agent berbasis terminal yang membantu developer membaca codebase, mengubah file, menjalankan command, dan menyiapkan commit tanpa keluar dari workflow shell.
+
+## Context
+
+Banyak pekerjaan engineering dimulai dari memahami kode yang sudah ada. Developer perlu mencari file terkait, membaca implementasi, membuat perubahan kecil, lalu menjalankan test atau build. Claude Code cocok untuk alur seperti ini karena bisa bekerja langsung di repository lokal.
+
+Tetap perlakukan Claude Code sebagai pair programmer. Ia bisa mempercepat eksplorasi dan implementasi, tetapi keputusan teknis, review diff, dan validasi hasil tetap menjadi tanggung jawab developer.
+
+## Core Concept
+
+Claude Code efektif saat task punya batas jelas:
+
+1. jelaskan tujuan perubahan,
+2. sebutkan file atau area yang relevan jika sudah tahu,
+3. minta rencana singkat sebelum coding,
+4. review perubahan yang dibuat,
+5. jalankan test atau build,
+6. commit hanya setelah hasil terverifikasi.
+
+Semakin spesifik instruksi, semakin mudah hasilnya diperiksa.
+
+## Practice
+
+Mulai dari pekerjaan kecil seperti menambah artikel, memperbaiki bug terisolasi, membuat test untuk fungsi tertentu, atau merapikan dokumentasi. Hindari instruksi terlalu luas seperti "refactor seluruh aplikasi" tanpa batas dan kriteria sukses.
+
+Contoh prompt yang lebih aman:
+
+```txt
+Task: tambah artikel MDX tentang Claude Code.
+Constraint: ikuti schema content yang sudah ada.
+Verify: npm run build harus sukses.
+After: update CHANGELOG.md dan buat pull request.
+```
+
+Prompt seperti ini memberi konteks, batas, dan cara verifikasi.
+
+## Good Workflow
+
+Gunakan Claude Code untuk mempercepat loop kerja harian:
+
+- membaca struktur repository,
+- menemukan file yang perlu diedit,
+- membuat perubahan kecil,
+- menjalankan formatter, test, atau build,
+- merangkum diff sebelum commit.
+
+Untuk perubahan berisiko, minta Claude Code menulis test reproduksi lebih dulu. Setelah test gagal karena bug terbukti, baru minta implementasi perbaikan.
+
+## Review Checklist
+
+Sebelum menerima perubahan dari Claude Code, cek hal berikut:
+
+- apakah perubahan sesuai scope task,
+- apakah ada file tidak terkait ikut berubah,
+- apakah import atau dependency baru memang perlu,
+- apakah test atau build sudah dijalankan,
+- apakah hasil akhir mudah direview di pull request.
+
+Checklist sederhana ini mencegah perubahan spekulatif masuk ke main branch.
+
+## Production Notes
+
+Claude Code bisa salah menafsirkan requirement, terlalu percaya diri, atau membuat solusi lebih kompleks dari kebutuhan. Jaga task tetap kecil dan minta perubahan bertahap. Jika output mulai melebar, hentikan dan persempit scope.
+
+Jangan tempel secret, token, atau data sensitif ke prompt. Untuk repository production, gunakan branch terpisah dan pull request agar perubahan tetap melewati review normal.
+
+## Conclusion
+
+Claude Code paling berguna saat dipakai untuk loop developer yang terukur: pahami konteks, ubah sedikit, verifikasi, lalu review. Dengan batas yang jelas, ia membantu kerja terminal lebih cepat tanpa menghilangkan kontrol engineering.
