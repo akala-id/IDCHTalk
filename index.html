@@ -31,6 +31,57 @@
       display: grid;
       place-items: center;
       padding: 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 34rem;
+      height: 34rem;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      top: -12rem;
+      left: -10rem;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 68%);
+      animation: drift-one 18s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      right: -12rem;
+      bottom: -12rem;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.52), transparent 68%);
+      animation: drift-two 22s ease-in-out infinite alternate;
+    }
+
+    .background-shapes {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .background-shapes span {
+      position: absolute;
+      display: block;
+      width: var(--size);
+      height: var(--size);
+      left: var(--left);
+      bottom: -8rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.14));
+      box-shadow: 0 0 45px rgba(56, 189, 248, 0.16);
+      animation: float-up var(--duration) linear infinite;
+      animation-delay: var(--delay);
     }
 
     main {
@@ -42,6 +93,8 @@
       background: var(--card);
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
       backdrop-filter: blur(18px);
+      position: relative;
+      z-index: 1;
     }
 
     .badge {
@@ -128,6 +181,52 @@
       font-size: 0.9rem;
     }
 
+    @keyframes drift-one {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      to {
+        transform: translate3d(8rem, 6rem, 0) scale(1.15);
+      }
+    }
+
+    @keyframes drift-two {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      to {
+        transform: translate3d(-7rem, -5rem, 0) scale(1.12);
+      }
+    }
+
+    @keyframes float-up {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      12% {
+        opacity: 0.75;
+      }
+
+      100% {
+        transform: translateY(-115vh) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
     @media (max-width: 560px) {
       main {
         padding: 3rem 1.25rem;
@@ -144,6 +243,13 @@
   </style>
 </head>
 <body>
+  <div class="background-shapes" aria-hidden="true">
+    <span style="--size: 5rem; --left: 8%; --duration: 16s; --delay: -3s;"></span>
+    <span style="--size: 8rem; --left: 22%; --duration: 24s; --delay: -8s;"></span>
+    <span style="--size: 3.5rem; --left: 48%; --duration: 18s; --delay: -12s;"></span>
+    <span style="--size: 6.5rem; --left: 72%; --duration: 21s; --delay: -5s;"></span>
+    <span style="--size: 4rem; --left: 88%; --duration: 19s; --delay: -10s;"></span>
+  </div>
   <main>
     <div class="badge">✨ Something new is on the way</div>
     <h1>Coming <span>Soon</span></h1>
